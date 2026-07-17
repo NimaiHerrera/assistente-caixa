@@ -1,0 +1,415 @@
+:root {
+    --primary-color: #009bb6; /* Azul/Turquesa da Shoebiz */
+    --primary-hover: #007f95;
+    --success-color: #16a34a;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23009bb6' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ctext x='-20' y='80' font-family='Arial, sans-serif' font-weight='900' font-size='18' transform='rotate(-45 60 60)'%3ESHOEBIZ %E2%98%85%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 24px;
+    color: var(--primary-color);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* --- NAVEGAÇÃO POR ABAS --- */
+.nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.tab-btn:hover {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 155, 182, 0.2);
+}
+
+.tab-content {
+    display: none; /* Esconde as abas inativas */
+}
+
+.tab-content.active {
+    display: block; /* Mostra apenas a aba ativa */
+}
+
+/* --- ESTILOS GERAIS DE FORMULÁRIO --- */
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #fff;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 10px;
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input-group {
+    display: flex;
+    gap: 6px;
+}
+
+input[type="text"], .input-calc {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus, .input-calc:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 155, 182, 0.15);
+}
+
+.btn-copy {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s;
+    min-width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-copy:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-copy:active {
+    transform: scale(0.97);
+}
+
+.btn-copy.copied {
+    background-color: var(--success-color);
+}
+
+/* --- CONTADOR DE PROPOSTAS --- */
+.counter-section {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.counter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.counter-header h3 {
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+.btn-reset-counter {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-reset-counter:hover {
+    color: var(--danger-color);
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.counter-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    user-select: none;
+}
+
+.counter-card:active {
+    transform: scale(0.98);
+}
+
+.card-accept {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.card-accept:hover {
+    box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.15);
+}
+
+.card-reject {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.card-reject:hover {
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.15);
+}
+
+.card-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+}
+
+.card-accept .icon-btn { background-color: var(--success-color); }
+.card-reject .icon-btn { background-color: var(--danger-color); }
+
+.counter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.count-number {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.btn-sub {
+    background-color: rgba(0, 0, 0, 0.08);
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    color: inherit;
+    transition: background-color 0.2s;
+}
+
+.btn-sub:hover {
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.btn-clear {
+    width: 100%;
+    background-color: #64748b;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.btn-clear:hover {
+    background-color: #475569;
+}
+
+/* --- ESTILOS DA CALCULADORA DE ENGAJAMENTO --- */
+.calc-header-box {
+    background-color: #f0f9ff;
+    border-left: 4px solid var(--primary-color);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+}
+
+.calc-header-box h3 {
+    color: var(--primary-color);
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.calc-header-box p {
+    font-size: 13px;
+    color: #0369a1;
+}
+
+.helper-text {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.result-card {
+    background-color: #f8fafc;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.result-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 10px 0 15px 0;
+}
+
+.result-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.result-label {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.result-percentage {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1.1;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.result-feedback {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* --- MARCA D'ÁGUA DO LOBO --- */
