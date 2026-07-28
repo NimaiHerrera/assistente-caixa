@@ -1,181 +1,206 @@
-// --- NAVEGAÇÃO POR ABAS ---
-function mudarAba(abaId, botaoClicado) {
-    document.querySelectorAll('.tab-content').forEach(aba => aba.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+document.addEventListener('DOMContentLoaded', () => {
+  // --- NAVEGAÇÃO DE ABAS ---
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
 
-    document.getElementById('aba-' + abaId).classList.add('active');
-    botaoClicado.classList.add('active');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
 
-    if (abaId === 'calculadora') {
-        calcularEngajamento();
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      document.getElementById(targetTab).classList.add('active');
+    });
+  });
+
+  // --- NOME DO OPERADOR & SAUDAÇÃO ---
+  const welcomeText = document.getElementById('welcomeText');
+  const btnChangeName = document.getElementById('btnChangeName');
+
+  function initOperator() {
+    let name = localStorage.getItem('shoebiz_operator_name');
+    if (!name) {
+      name = prompt('Bem-vindo(a) à Shoebiz! Digite seu nome:') || 'Operador';
+      localStorage.setItem('shoebiz_operator_name', name.trim());
     }
-}
+    welcomeText.textContent = `Olá, ${name}!`;
+  }
 
-// --- MÁSCARAS EM TEMPO REAL ---
-document.getElementById('cpf').addEventListener('input', function(e) {
+  btnChangeName.addEventListener('click', () => {
+    const newName = prompt('Digite o nome do novo operador:');
+    if (newName && newName.trim() !== '') {
+      localStorage.setItem('shoebiz_operator_name', newName.trim());
+      welcomeText.textContent = `Olá, ${newName.trim()}!`;
+      showToast(`Turno iniciado por ${newName.trim()}`);
+    }
+  });
+
+  initOperator();
+
+  // --- ELEMENTOS DO DOM (CAMPOS E BOTÕES) ---
+  const inputCpf = document.getElementById('cpf');
+  const inputTelefone = document.getElementById('telefone');
+  const inputNome = document.getElementById('nome');
+  const inputNascimento = document.getElementById('nascimento');
+  const inputCartaoObs = document.getElementById('cartaoObs');
+  const inputSacola = document.getElementById('sacola');
+  const inputQtdItens = document.getElementById('qtdItens');
+
+  const btnClearData = document.getElementById('btnClearData');
+  const btnCopyCpf = document.getElementById('btnCopyCpf');
+  const btnCopyNum = document.getElementById('btnCopyNum');
+  const btnCopyPhoneFull = document.getElementById('btnCopyPhoneFull');
+  const btnCopyNome = document.getElementById('btnCopyNome');
+  const btnCopyNascimento = document.getElementById('btnCopyNascimento');
+  const btnCopyCartao = document.getElementById('btnCopyCartao');
+  const btnCopySacola = document.getElementById('btnCopySacola');
+
+  const toast = document.getElementById('toast');
+
+  // --- FUNÇÃO LIMPAR DADOS (PRÓXIMO CLIENTE) ---
+  btnClearData.addEventListener('click', () => {
+    const campos = [inputCpf, inputTelefone, inputNome, inputNascimento, inputCartaoObs, inputSacola, inputQtdItens];
+    campos.forEach(campo => campo.value = '');
+    inputCpf.focus();
+    showToast('✨ Campos limpos para o próximo cliente!');
+  });
+
+  // --- MÁSCARAS AUTOMÁTICAS ---
+  inputCpf.addEventListener('input', (e) => {
     let v = e.target.value.replace(/\D/g, '');
     v = v.replace(/(\d{3})(\d)/, '$1.$2');
     v = v.replace(/(\d{3})(\d)/, '$1.$2');
     v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
     e.target.value = v;
-});
+  });
 
-document.getElementById('telefone').addEventListener('input', function(e) {
+  inputTelefone.addEventListener('input', (e) => {
     let v = e.target.value.replace(/\D/g, '');
     v = v.replace(/^(\d{2})(\d)/g, '($1) $2');
     v = v.replace(/(\d{5})(\d)/, '$1-$2');
     e.target.value = v;
-});
+  });
 
-document.getElementById('cartao').addEventListener('input', function(e) {
+  inputNascimento.addEventListener('input', (e) => {
     let v = e.target.value.replace(/\D/g, '');
-    v = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+    v = v.replace(/(\d{2})(\d)/, '$1/$2');
+    v = v.replace(/(\d{2})(\d)/, '$1/$2');
     e.target.value = v;
-});
+  });
 
-// --- FUNÇÕES DE CÓPIA PARA TELEFONE ---
-function copiarDDD(idCampo, botao) {
-    const input = document.getElementById(idCampo);
-    const apenasNumeros = input.value.replace(/\D/g, '');
-    const ddd = apenasNumeros.substring(0, 2);
-    executarCopia(ddd, botao);
-}
+  // --- ÁREA DE TRANSFERÊNCIA & TOAST ---
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
 
-function copiarNumeroTel(idCampo, botao) {
-    const input = document.getElementById(idCampo);
-    const apenasNumeros = input.value.replace(/\D/g, '');
-    const numero = apenasNumeros.substring(2); 
-    executarCopia(numero, botao);
-}
-
-// --- FUNÇÕES GERAIS DE CÓPIA ---
-function copiarLimpo(idCampo, botao) {
-    const input = document.getElementById(idCampo);
-    const valorLimpo = input.value.replace(/\D/g, ''); 
-    executarCopia(valorLimpo, botao);
-}
-
-function copiarTexto(idCampo, botao) {
-    const input = document.getElementById(idCampo);
-    executarCopia(input.value, botao);
-}
-
-function executarCopia(texto, botao) {
-    if (!texto) return;
-    
-    navigator.clipboard.writeText(texto).then(() => {
-        const textoOriginal = botao.innerText;
-        botao.innerText = 'Copiado!';
-        botao.classList.add('copied');
-        
-        setTimeout(() => {
-            botao.innerText = textoOriginal;
-            botao.classList.remove('copied');
-        }, 1200);
-    }).catch(err => {
-        console.error('Erro ao copiar: ', err);
+  function copyToClipboard(text, successMsg = 'Copiado com sucesso!') {
+    if (!text || text.trim() === '') {
+      showToast('⚠️ O campo está vazio!');
+      return;
+    }
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(successMsg);
     });
-}
+  }
 
-// --- CONTADOR DE PROPOSTAS (SALVO NO BROWSER) ---
-let aceitas = 0;
-let recusadas = 0;
-
-function carregarContador() {
-    aceitas = parseInt(localStorage.getItem('shoebiz_aceitas')) || 0;
-    recusadas = parseInt(localStorage.getItem('shoebiz_recusadas')) || 0;
-    atualizarTelaContador();
-}
-
-function registrarProposta(tipo, valor = 1) {
-    if (tipo === 'aceita') {
-        aceitas = Math.max(0, aceitas + valor);
-        localStorage.setItem('shoebiz_aceitas', aceitas);
-    } else if (tipo === 'recusada') {
-        recusadas = Math.max(0, recusadas + valor);
-        localStorage.setItem('shoebiz_recusadas', recusadas);
+  btnCopyCpf.addEventListener('click', () => copyToClipboard(inputCpf.value.replace(/\D/g, ''), '✅ CPF limpo copiado!'));
+  btnCopyNum.addEventListener('click', () => copyToClipboard(inputTelefone.value.replace(/\D/g, '').substring(2), '✅ Número copiado!'));
+  btnCopyPhoneFull.addEventListener('click', () => copyToClipboard(inputTelefone.value, '✅ Telefone copiado!'));
+  btnCopyNome.addEventListener('click', () => copyToClipboard(inputNome.value, '✅ Nome copiado!'));
+  btnCopyNascimento.addEventListener('click', () => copyToClipboard(inputNascimento.value, '✅ Data copiada!'));
+  btnCopyCartao.addEventListener('click', () => copyToClipboard(inputCartaoObs.value.replace(/\s+/g, ''), '✅ Cartão copiado sem espaços!'));
+  
+  btnCopySacola.addEventListener('click', () => {
+    if (!inputSacola.value && inputSacola.value !== '0') {
+      showToast('⚠️ Digite o número da sacola!');
+      return;
     }
-    atualizarTelaContador();
-}
+    const sacolaFormatada = String(inputSacola.value).padStart(6, '0');
+    copyToClipboard(sacolaFormatada, `🛍️ Sacola ${sacolaFormatada} copiada!`);
+  });
 
-function atualizarTelaContador() {
-    document.getElementById('countAceitas').innerText = aceitas;
-    document.getElementById('countRecusadas').innerText = recusadas;
-}
+  // --- PLACAR DO TURNO ---
+  const scoreAceitasEl = document.getElementById('scoreAceitas');
+  const scoreRecusadasEl = document.getElementById('scoreRecusadas');
+  let scoreAceitas = parseInt(localStorage.getItem('shoebiz_aceitas')) || 0;
+  let scoreRecusadas = parseInt(localStorage.getItem('shoebiz_recusadas')) || 0;
 
-function zerarContador() {
-    if(confirm("Deseja zerar a contagem de propostas de cartão desse turno?")) {
-        aceitas = 0;
-        recusadas = 0;
-        localStorage.setItem('shoebiz_aceitas', 0);
-        localStorage.setItem('shoebiz_recusadas', 0);
-        atualizarTelaContador();
+  function updateScore() {
+    scoreAceitasEl.textContent = scoreAceitas;
+    scoreRecusadasEl.textContent = scoreRecusadas;
+    localStorage.setItem('shoebiz_aceitas', scoreAceitas);
+    localStorage.setItem('shoebiz_recusadas', scoreRecusadas);
+  }
+
+  document.getElementById('btnAceitaPlus').addEventListener('click', () => { scoreAceitas++; updateScore(); });
+  document.getElementById('btnAceitaMinus').addEventListener('click', () => { if (scoreAceitas > 0) scoreAceitas--; updateScore(); });
+  document.getElementById('btnRecusadaPlus').addEventListener('click', () => { scoreRecusadas++; updateScore(); });
+  document.getElementById('btnRecusadaMinus').addEventListener('click', () => { if (scoreRecusadas > 0) scoreRecusadas--; updateScore(); });
+
+  document.getElementById('btnResetScore').addEventListener('click', () => {
+    if (confirm('Tem certeza que deseja zerar o placar deste turno?')) {
+      scoreAceitas = 0;
+      scoreRecusadas = 0;
+      updateScore();
+      showToast('🔄 Placar zerado com sucesso!');
     }
-}
+  });
 
-// --- LIMPAR TELA DE CAIXA ---
-function limparFormulario() {
-    document.getElementById('caixaForm').reset();
-    document.getElementById('nome').focus();
-}
+  updateScore();
 
-// ==========================================
-// --- LÓGICA DA CALCULADORA DE ENGAJAMENTO ---
-// ==========================================
+  // --- CALCULADORA DE METAS & ENGAJAMENTO INTERATIVA ---
+  const inputAtendidos = document.getElementById('totalAtendidos');
+  const inputJaTem = document.getElementById('jaTemCartao');
+  const inputProposta = document.getElementById('fizeramProposta');
+  const valElegiveis = document.getElementById('valElegiveis');
+  const conversionRate = document.getElementById('conversionRate');
+  const statusMessage = document.getElementById('statusMessage');
+  const progressBar = document.getElementById('progressBar');
 
-function calcularEngajamento() {
-    const totais = parseInt(document.getElementById('calcTotais').value) || 0;
-    const comCartao = parseInt(document.getElementById('calcComCartao').value) || 0;
-    const propostas = parseInt(document.getElementById('calcPropostas').value) || 0;
+  function calculateMetas() {
+    const atendidos = parseInt(inputAtendidos.value) || 0;
+    const jaTem = parseInt(inputJaTem.value) || 0;
+    const propostas = parseInt(inputProposta.value) || 0;
 
-    // Fórmula 1: Clientes sem cartão (Público Elegível)
-    const elegiveis = Math.max(0, totais - comCartao);
-    document.getElementById('resElegiveis').innerText = `${elegiveis} cliente${elegiveis !== 1 ? 's' : ''}`;
+    const elegiveis = Math.max(0, atendidos - jaTem);
+    valElegiveis.textContent = elegiveis;
 
-    // Fórmula 2: Porcentagem de Engajamento
-    let porcentagem = 0;
-    if (elegiveis > 0) {
-        porcentagem = Math.round((propostas / elegiveis) * 100);
+    if (elegiveis === 0) {
+      conversionRate.textContent = '0%';
+      progressBar.style.width = '0%';
+      progressBar.style.background = 'var(--text-muted)';
+      statusMessage.textContent = 'Aguardando clientes elegíveis...';
+      statusMessage.style.color = 'var(--text-muted)';
+      return;
     }
 
-    if (porcentagem > 100) porcentagem = 100;
+    let taxa = (propostas / elegiveis) * 100;
+    let taxaExibicao = Math.min(100, taxa).toFixed(1);
+    
+    conversionRate.textContent = `${taxaExibicao}%`;
+    progressBar.style.width = `${Math.min(100, taxa)}%`;
 
-    const resPorcentagem = document.getElementById('resPorcentagem');
-    const resBarra = document.getElementById('resBarra');
-    const resFeedback = document.getElementById('resFeedback');
-    const boxResultado = document.getElementById('boxResultado');
-
-    resPorcentagem.innerText = `${porcentagem}%`;
-    resBarra.style.width = `${porcentagem}%`;
-
-    // Atualizado: Verde a partir de 60%!
-    if (totais === 0) {
-        resPorcentagem.style.color = 'var(--text-muted)';
-        resBarra.style.backgroundColor = 'var(--text-muted)';
-        boxResultado.style.borderColor = 'var(--border-color)';
-        resFeedback.innerText = 'Preencha os dados acima para calcular sua performance.';
-    } else if (porcentagem >= 60) {
-        resPorcentagem.style.color = 'var(--success-color)';
-        resBarra.style.backgroundColor = 'var(--success-color)';
-        boxResultado.style.borderColor = 'var(--success-color)';
-        resFeedback.innerText = '🔥 Excelente! Você aproveitou quase todas as oportunidades de venda!';
-    } else if (porcentagem >= 40) {
-        resPorcentagem.style.color = 'var(--warning-color)';
-        resBarra.style.backgroundColor = 'var(--warning-color)';
-        boxResultado.style.borderColor = 'var(--warning-color)';
-        resFeedback.innerText = '👍 Bom engajamento, mas ainda dá para oferecer para mais clientes!';
+    // Resposta Visual e Interativa da Meta
+    if (taxa >= 60) {
+      progressBar.style.background = 'linear-gradient(90deg, #38A169, #48BB78)';
+      statusMessage.textContent = '🚀 Meta Atingida! Desempenho Excelente!';
+      statusMessage.style.color = 'var(--success)';
+    } else if (taxa >= 40) {
+      progressBar.style.background = 'linear-gradient(90deg, #DD6B20, #ECC94B)';
+      statusMessage.textContent = '⚠️ Quase lá! Foco no oferecimento!';
+      statusMessage.style.color = 'var(--warning)';
     } else {
-        resPorcentagem.style.color = 'var(--danger-color)';
-        resBarra.style.backgroundColor = 'var(--danger-color)';
-        boxResultado.style.borderColor = 'var(--danger-color)';
-        resFeedback.innerText = '⚠️ Atenção! Muitos clientes saindo da loja sem receber a proposta do cartão.';
+      progressBar.style.background = 'linear-gradient(90deg, #E53E3E, #FC8181)';
+      statusMessage.textContent = '🔴 Atenção: Ofereça as vantagens do cartão!';
+      statusMessage.style.color = 'var(--danger)';
     }
-}
+  }
 
-document.getElementById('calcTotais').addEventListener('input', calcularEngajamento);
-document.getElementById('calcComCartao').addEventListener('input', calcularEngajamento);
-document.getElementById('calcPropostas').addEventListener('input', calcularEngajamento);
-
-window.onload = function() {
-    carregarContador();
-};
+  inputAtendidos.addEventListener('input', calculateMetas);
+  inputJaTem.addEventListener('input', calculateMetas);
+  inputProposta.addEventListener('input', calculateMetas);
+});
