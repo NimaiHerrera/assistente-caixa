@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem('shoebiz_operator_name', newName.trim());
       welcomeText.textContent = `Olá, ${newName.trim()}!`;
       showToast(`Turno iniciado por ${newName.trim()}`);
+      calcularSangria(); // Atualiza nome se a sangria estiver aberta
     }
   });
 
@@ -184,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
     conversionRate.textContent = `${taxaExibicao}%`;
     progressBar.style.width = `${Math.min(100, taxa)}%`;
 
-    // Resposta Visual e Interativa da Meta
     if (taxa >= 60) {
       progressBar.style.background = 'linear-gradient(90deg, #38A169, #48BB78)';
       statusMessage.textContent = '🚀 Meta Atingida! Desempenho Excelente!';
@@ -203,4 +203,139 @@ document.addEventListener('DOMContentLoaded', () => {
   inputAtendidos.addEventListener('input', calculateMetas);
   inputJaTem.addEventListener('input', calculateMetas);
   inputProposta.addEventListener('input', calculateMetas);
+
+// --- ABA 3: CALCULADORA DE SANGRIA ---
+  const inputSangriaShoe = document.getElementById('sangriaShoe');
+  const inputSangriaCred = document.getElementById('sangriaCred');
+  const btnConfirmSangria = document.getElementById('btnConfirmSangria');
+
+  const sangriaValEnvelope = document.getElementById('sangriaValEnvelope');
+  const txtEnvelope = document.getElementById('txtEnvelope');
+  const txtCadernoLinha1 = document.getElementById('txtCadernoLinha1');
+  const txtCadernoLinha2 = document.getElementById('txtCadernoLinha2');
+  const sangriaSomaReal = document.getElementById('sangriaSomaReal');
+  const sangriaTrocoSobrando = document.getElementById('sangriaTrocoSobrando');
+
+  function calcularSangria() {
+    const shoe = parseFloat(inputSangriaShoe.value) || 0;
+    const cred = parseFloat(inputSangriaCred.value) || 0;
+
+    const somaReal = shoe + cred;
+    const valorEnvelope = Math.floor(somaReal);
+
+    let shoeCaderno = Math.round(shoe);
+    let credCaderno = valorEnvelope - shoeCaderno;
+
+    if (credCaderno < 0) {
+      credCaderno = 0;
+      shoeCaderno = valorEnvelope;
+    }
+
+    const troco = (somaReal - valorEnvelope).toFixed(2);
+
+    const nomeOperador = localStorage.getItem('shoebiz_operator_name') || 'Operador';
+    const agora = new Date();
+    const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+    sangriaValEnvelope.textContent = valorEnvelope;
+    txtEnvelope.textContent = `${valorEnvelope} (shoe/cred)`;
+
+    txtCadernoLinha1.textContent = `R$ ${shoeCaderno} - Shoe - ${nomeOperador} - ${horaFormatada}`;
+    txtCadernoLinha2.textContent = `R$ ${credCaderno} - Cred - ${nomeOperador} - ${horaFormatada}`;
+
+    sangriaSomaReal.textContent = somaReal.toFixed(2);
+    sangriaTrocoSobrando.textContent = troco;
+  }
+
+  // Aciona o cálculo e exibe o aviso somente ao clicar no botão Confirmar
+  btnConfirmSangria.addEventListener('click', () => {
+    calcularSangria();
+    showToast('✅ Sangria calculada com sucesso!');
+  });
+
+  // --- ABA 4: CHECKLIST DO OPERADOR ---
+  const inputNovaTarefa = document.getElementById('inputNovaTarefa');
+  const btnAddTarefa = document.getElementById('btnAddTarefa');
+  const listaTarefas = document.getElementById('listaTarefas');
+  const btnLimparConcluidas = document.getElementById('btnLimparConcluidas');
+  const btnLimparTudoChecklist = document.getElementById('btnLimparTudoChecklist');
+
+  let tarefas = JSON.parse(localStorage.getItem('shoebiz_checklist')) || [];
+
+  function salvarERenderizarChecklist() {
+    localStorage.setItem('shoebiz_checklist', JSON.stringify(tarefas));
+    renderizarTarefas();
+  }
+
+  function renderizarTarefas() {
+    listaTarefas.innerHTML = '';
+
+    if (tarefas.length === 0) {
+      listaTarefas.innerHTML = `<li style="justify-content: center; color: var(--text-muted); background: none; border: 1px dashed var(--border-color); padding: 15px;">Nenhuma tarefa pendente no momento.</li>`;
+      return;
+    }
+
+    // Ordena para que as não concluídas (false) fiquem antes das concluídas (true)
+    const tarefasOrdenadas = tarefas
+      .map((tarefa, indexOriginal) => ({ ...tarefa, indexOriginal }))
+      .sort((a, b) => Number(a.concluida) - Number(b.concluida));
+
+    tarefasOrdenadas.forEach((tarefa) => {
+      const li = document.createElement('li');
+      li.className = `checklist-item ${tarefa.concluida ? 'completed' : ''}`;
+      
+      li.innerHTML = `
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1;">
+          <input type="checkbox" ${tarefa.concluida ? 'checked' : ''} onchange="toggleTarefa(${tarefa.indexOriginal})">
+          <span>${tarefa.texto}</span>
+        </label>
+        <button type="button" onclick="removerTarefa(${tarefa.indexOriginal})" title="Excluir" style="background: none; color: var(--danger); font-size: 1.1rem; padding: 2px 6px;">🗑️</button>
+      `;
+
+      listaTarefas.appendChild(li);
+    });
+  }
+
+  window.toggleTarefa = (index) => {
+    tarefas[index].concluida = !tarefas[index].concluida;
+    salvarERenderizarChecklist();
+  };
+
+  window.removerTarefa = (index) => {
+    tarefas.splice(index, 1);
+    salvarERenderizarChecklist();
+    showToast('🗑️ Tarefa removida!');
+  };
+
+  btnAddTarefa.addEventListener('click', () => {
+    const texto = inputNovaTarefa.value.trim();
+    if (texto === '') {
+      showToast('⚠️ Digite o nome da tarefa!');
+      return;
+    }
+    tarefas.push({ texto, concluida: false });
+    inputNovaTarefa.value = '';
+    salvarERenderizarChecklist();
+    showToast('✅ Tarefa adicionada!');
+  });
+
+  inputNovaTarefa.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') btnAddTarefa.click();
+  });
+
+  btnLimparConcluidas.addEventListener('click', () => {
+    tarefas = tarefas.filter(t => !t.concluida);
+    salvarERenderizarChecklist();
+    showToast('🧹 Concluídas removidas!');
+  });
+
+  btnLimparTudoChecklist.addEventListener('click', () => {
+    if (confirm('Deseja apagar TODAS as tarefas do checklist?')) {
+      tarefas = [];
+      salvarERenderizarChecklist();
+      showToast('🔄 Checklist zerado!');
+    }
+  });
+
+  renderizarTarefas();
 });

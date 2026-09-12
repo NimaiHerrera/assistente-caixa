@@ -27,6 +27,8 @@
       <nav class="tabs-nav">
         <button type="button" class="tab-btn active" data-tab="tab-caixa">🛒 Operação de Caixa</button>
         <button type="button" class="tab-btn" data-tab="tab-metas">📈 Calculadora de Metas</button>
+        <button type="button" class="tab-btn" data-tab="tab-sangria">💰 Calculadora de Sangria</button>
+        <button type="button" class="tab-btn" data-tab="tab-checklist">✅ Checklist do Turno</button>
       </nav>
     </header>
 
@@ -196,6 +198,89 @@
           </div>
         </div>
       </div>
+
+      <!-- ABA 3: CALCULADORA DE SANGRIA -->
+      <div id="tab-sangria" class="tab-content">
+        <div class="sangria-dashboard card">
+          <div class="metas-header">
+            <h2>💰 Calculadora de Sangria (Shoe + Cred)</h2>
+            <p>Insira os valores acumulados em cada sistema para calcular o fechamento exato do envelope e registro no caderno.</p>
+          </div>
+
+          <div class="sangria-grid">
+            <!-- Entradas de Dados -->
+            <div class="sangria-inputs">
+              <div class="form-group">
+                <label for="sangriaShoe">Valor Shoe (Vendas Loja - R$)</label>
+                <input type="number" id="sangriaShoe" step="0.01" min="0" placeholder="Ex: 98.20">
+              </div>
+
+              <div class="form-group">
+                <label for="sangriaCred">Valor Cred (Faturas - R$)</label>
+                <input type="number" id="sangriaCred" step="0.01" min="0" placeholder="Ex: 103.10">
+              </div>
+
+              <button type="button" class="btn-copy btn-highlight" id="btnConfirmSangria" style="width: 100%; margin-top: 10px; padding: 10px;">
+                ✅ Confirmar e Calcular
+              </button>
+            </div>
+
+            <!-- Exibição de Resultados -->
+            <div class="sangria-results">
+              <div class="sangria-card-result">
+                <h3>Envelope de Sangria</h3>
+                <div class="sangria-val-main">
+                  R$ <span id="sangriaValEnvelope">0</span>
+                </div>
+                <p class="sangria-sub">Texto para escrever no Envelope:</p>
+                <div class="copy-box">
+                  <span id="txtEnvelope">0 (shoe/cred)</span>
+                </div>
+              </div>
+
+              <div class="sangria-card-result">
+                <h3>Registro no Caderno</h3>
+                <p class="sangria-sub" style="margin-top: 0;">Texto para escrever no Caderno:</p>
+                <div class="copy-box caderno-box">
+                  <div id="txtCadernoLinha1">R$ 0 - Shoe - Operador - --:--</div>
+                  <div id="txtCadernoLinha2">R$ 0 - Cred - Operador - --:--</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sangria-footer-info">
+            <span>Soma Real Digitada: <strong>R$ <span id="sangriaSomaReal">0.00</span></strong></span>
+            <span>Troco/Moedas no caixa: <strong>R$ <span id="sangriaTrocoSobrando">0.00</span></strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 4: CHECKLIST DO OPERADOR -->
+      <div id="tab-checklist" class="tab-content">
+        <div class="card" style="padding: 25px;">
+          <div class="metas-header">
+            <h2>✅ Checklist do Operador</h2>
+            <p>Gerencie suas tarefas e pendências do turno. Suas anotações ficam salvas automaticamente.</p>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin: 20px 0;">
+            <input type="text" id="inputNovaTarefa" placeholder="Digite uma nova tarefa (ex: Conferir sangria das 14h)...">
+            <button type="button" class="btn-highlight" id="btnAddTarefa" style="padding: 0 20px; white-space: nowrap;">➕ Adicionar</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Sua Lista:</span>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-copy" id="btnLimparConcluidas">🧹 Limpar Concluídas</button>
+              <button type="button" class="btn-clear" id="btnLimparTudoChecklist">🗑️ Limpar Tudo</button>
+            </div>
+          </div>
+
+          <ul id="listaTarefas" class="checklist-ul"></ul>
+        </div>
+      </div>
+
     </main>
   </div>
 
