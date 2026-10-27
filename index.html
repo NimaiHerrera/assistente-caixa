@@ -28,6 +28,7 @@
         <button type="button" class="tab-btn active" data-tab="tab-caixa">🛒 Operação de Caixa</button>
         <button type="button" class="tab-btn" data-tab="tab-metas">📈 Calculadora de Metas</button>
         <button type="button" class="tab-btn" data-tab="tab-sangria">💰 Calculadora de Sangria</button>
+        <button type="button" class="tab-btn" data-tab="tab-carroforte">🏦 Carro Forte</button>
         <button type="button" class="tab-btn" data-tab="tab-checklist">✅ Checklist do Turno</button>
       </nav>
     </header>
@@ -145,9 +146,14 @@
       <!-- ABA 2: CALCULADORA DE METAS & ENGAJAMENTO -->
       <div id="tab-metas" class="tab-content">
         <div class="metas-dashboard card">
-          <div class="metas-header">
-            <h2>📊 Painel de Desempenho e Conversão de Cartões</h2>
-            <p>Preencha os dados do turno para calcular o engajamento sobre os clientes elegíveis.</p>
+          <div class="card-header-flex">
+            <div>
+              <h2>📊 Painel de Desempenho e Conversão de Cartões</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Preencha os dados do turno para calcular o engajamento sobre os clientes elegíveis.</p>
+            </div>
+            <button type="button" class="btn-clear" id="btnResetMetas" title="Zerar valores da calculadora de metas">
+              🧹 Limpar Metas
+            </button>
           </div>
 
           <div class="metas-inputs-grid">
@@ -202,9 +208,14 @@
       <!-- ABA 3: CALCULADORA DE SANGRIA -->
       <div id="tab-sangria" class="tab-content">
         <div class="sangria-dashboard card">
-          <div class="metas-header">
-            <h2>💰 Calculadora de Sangria (Shoe + Cred)</h2>
-            <p>Insira os valores acumulados em cada sistema para calcular o fechamento exato do envelope e registro no caderno.</p>
+          <div class="card-header-flex">
+            <div>
+              <h2>💰 Calculadora de Sangria (Shoe + Cred)</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Insira os valores acumulados para calcular o fechamento do envelope e caderno.</p>
+            </div>
+            <button type="button" class="btn-clear" id="btnLimparSangria" title="Zerar valores da sangria">
+              🧹 Limpar / Recomeçar
+            </button>
           </div>
 
           <div class="sangria-grid">
@@ -212,15 +223,15 @@
             <div class="sangria-inputs">
               <div class="form-group">
                 <label for="sangriaShoe">Valor Shoe (Vendas Loja - R$)</label>
-                <input type="number" id="sangriaShoe" step="0.01" min="0" placeholder="Ex: 98.20">
+                <input type="text" id="sangriaShoe" placeholder="Ex: 98,20" autocomplete="off">
               </div>
 
               <div class="form-group">
                 <label for="sangriaCred">Valor Cred (Faturas - R$)</label>
-                <input type="number" id="sangriaCred" step="0.01" min="0" placeholder="Ex: 103.10">
+                <input type="text" id="sangriaCred" placeholder="Ex: 103,10" autocomplete="off">
               </div>
 
-              <button type="button" class="btn-copy btn-highlight" id="btnConfirmSangria" style="width: 100%; margin-top: 10px; padding: 10px;">
+              <button type="button" class="btn-highlight" id="btnConfirmSangria" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 1rem;">
                 ✅ Confirmar e Calcular
               </button>
             </div>
@@ -240,7 +251,7 @@
 
               <div class="sangria-card-result">
                 <h3>Registro no Caderno</h3>
-                <p class="sangria-sub" style="margin-top: 0;">Texto para escrever no Caderno:</p>
+                <p class="sangria-sub">Texto para escrever no Caderno:</p>
                 <div class="copy-box caderno-box">
                   <div id="txtCadernoLinha1">R$ 0 - Shoe - Operador - --:--</div>
                   <div id="txtCadernoLinha2">R$ 0 - Cred - Operador - --:--</div>
@@ -250,13 +261,119 @@
           </div>
 
           <div class="sangria-footer-info">
-            <span>Soma Real Digitada: <strong>R$ <span id="sangriaSomaReal">0.00</span></strong></span>
-            <span>Troco/Moedas no caixa: <strong>R$ <span id="sangriaTrocoSobrando">0.00</span></strong></span>
+            <span>Soma Real Digitada: <strong>R$ <span id="sangriaSomaReal">0,00</span></strong></span>
+            <span>Troco/Moedas no caixa: <strong>R$ <span id="sangriaTrocoSobrando">0,00</span></strong></span>
           </div>
         </div>
       </div>
 
-      <!-- ABA 4: CHECKLIST DO OPERADOR -->
+      <!-- ABA 4: FECHAMENTO DE CARRO FORTE -->
+      <div id="tab-carroforte" class="tab-content">
+        <div class="card" style="padding: 20px;">
+          <div class="card-header-flex">
+            <div>
+              <h2>🏦 Fechamento de Carro Forte</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Acumule os totais diários de sangria do caderno/envelope para o recolhimento.</p>
+            </div>
+            <button type="button" class="btn-clear" id="btnLimparCarroForte">
+              🧹 Limpar Período
+            </button>
+          </div>
+
+          <div class="carroforte-grid">
+            <!-- Coluna 1: Lançamento Diário & Período -->
+            <div class="cf-col">
+              <h3>1. Período & Lançamento</h3>
+              <div class="form-group">
+                <label for="cfDataInicio">Data Inicial do Período</label>
+                <input type="text" id="cfDataInicio" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="cfDataFim">Data Final do Período</label>
+                <input type="text" id="cfDataFim" placeholder="Ex: 26/10" maxlength="5" autocomplete="off">
+              </div>
+              
+              <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 12px 0;">
+
+              <div class="form-group">
+                <label for="cfDataDia">Data do Lançamento</label>
+                <input type="text" id="cfDataDia" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="cfValShoe">Valor Shoe do Dia (R$)</label>
+                <input type="text" id="cfValShoe" placeholder="Ex: 1540,00" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="cfValCred">Valor Cred do Dia (R$)</label>
+                <input type="text" id="cfValCred" placeholder="Ex: 1280,00" autocomplete="off">
+              </div>
+              <button type="button" class="btn-highlight" id="btnAddDiaCF" style="width: 100%; padding: 10px; margin-top: 5px;">
+                ➕ Adicionar Dia
+              </button>
+            </div>
+
+            <!-- Coluna 2: Extrato dos Dias Acumulados -->
+            <div class="cf-col">
+              <h3>2. Extrato dos Dias Acumulados</h3>
+              <div class="cf-table-container">
+                <table class="cf-table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Shoebiz</th>
+                      <th>Credsystem</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cfTbodyList">
+                    <!-- Linhas inseridas via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Coluna 3: Totais & Comparativo de Sistema -->
+            <div class="cf-col">
+              <h3>3. Resumo & Comparação</h3>
+              <div class="cf-cards-summary">
+                <div class="cf-sum-box shoe">
+                  <span>Total Shoebiz</span>
+                  <strong id="cfTotalShoeDisplay">R$ 0,00</strong>
+                </div>
+                <div class="cf-sum-box cred">
+                  <span>Total Credsystem</span>
+                  <strong id="cfTotalCredDisplay">R$ 0,00</strong>
+                </div>
+                <div class="cf-sum-box total">
+                  <span>VALOR TOTAL DO CARRO FORTE</span>
+                  <strong id="cfTotalGeralDisplay">R$ 0,00</strong>
+                </div>
+              </div>
+
+              <div class="cf-sistema-box">
+                <h4>Valores do Sistema (Conferência)</h4>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label for="cfSisShoe">Shoebiz (Sistema R$)</label>
+                  <input type="text" id="cfSisShoe" placeholder="0,00" autocomplete="off">
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label for="cfSisCred">Credsystem (Sistema R$)</label>
+                  <input type="text" id="cfSisCred" placeholder="0,00" autocomplete="off">
+                </div>
+                <div class="cf-diff-status" id="cfDiffStatus">
+                  Diferença / Status: <strong>Aguardando dados...</strong>
+                </div>
+              </div>
+
+              <button type="button" class="btn-magenta" id="btnCopiarRelatorioCF" style="width: 100%; padding: 10px; margin-top: 10px;">
+                📋 Copiar Relatório
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 5: CHECKLIST DO OPERADOR -->
       <div id="tab-checklist" class="tab-content">
         <div class="card" style="padding: 25px;">
           <div class="metas-header">

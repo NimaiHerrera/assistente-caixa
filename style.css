@@ -122,20 +122,22 @@ body {
 /* --- NAVEGAÇÃO POR ABAS --- */
 .tabs-nav {
   display: flex;
-  gap: 10px;
+  gap: 6px;
   border-bottom: 2px solid var(--border-color);
+  flex-wrap: wrap; /* Caso a tela seja menor, as abas quebram linha suavemente em vez de criar barra */
 }
 
 .tab-btn {
   background: none;
   border: none;
-  padding: 10px 20px;
-  font-size: 1rem;
+  padding: 10px 18px;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
   border-bottom: 3px solid transparent;
   margin-bottom: -2px;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
@@ -202,6 +204,7 @@ body {
   justify-content: space-between;
 }
 
+/* Títulos dos Cards */
 .card h2 {
   font-size: 0.95rem;
   color: var(--brand-cyan-dark);
@@ -227,6 +230,7 @@ body {
   padding: 0;
 }
 
+/* --- FORMULÁRIOS E ESPAÇAMENTOS INTERNOS --- */
 .form-group {
   margin-bottom: 12px;
 }
@@ -272,6 +276,7 @@ input:focus {
   min-width: 0;
 }
 
+/* --- BOTÕES --- */
 button {
   cursor: pointer;
   border: none;
@@ -335,6 +340,7 @@ button:active {
   color: white;
 }
 
+/* --- PLACAR DO TURNO --- */
 .placar-sub {
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -410,7 +416,7 @@ button:active {
   color: var(--text-main);
 }
 
-/* --- ABA 2: CALCULADORA DE METAS --- */
+/* --- CALCULADORA DE METAS DASHBOARD --- */
 .metas-dashboard {
   padding: 25px;
 }
@@ -508,6 +514,7 @@ button:active {
   color: #4A5568;
 }
 
+/* Barra de Progresso */
 .progress-section {
   width: 100%;
 }
@@ -545,6 +552,215 @@ button:active {
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s;
 }
 
+/* --- SANGRIA --- */
+.sangria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.sangria-card-result {
+  background: #F8FAFC;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.sangria-card-result h3 {
+  font-size: 0.95rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 5px;
+}
+
+.sangria-val-main {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--brand-magenta);
+}
+
+.sangria-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.copy-box {
+  background: #FFF;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+.caderno-box {
+  font-family: monospace;
+}
+
+.sangria-footer-info {
+  display: flex;
+  justify-content: space-between;
+  background: #EDF2F7;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* --- CARRO FORTE --- */
+.carroforte-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.cf-col {
+  background: #F8FAFC;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-col h3 {
+  font-size: 0.9rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+.cf-table-container {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #FFF;
+}
+
+.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.cf-table th, .cf-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cf-table th {
+  background: #EDF2F7;
+  color: var(--text-muted);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+.cf-cards-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cf-sum-box {
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-sum-box.shoe {
+  background: #E6FFFA;
+  border: 1px solid #B2F5EA;
+  color: #234E52;
+}
+
+.cf-sum-box.cred {
+  background: #FBB6CE22;
+  border: 1px solid #FBB6CE;
+  color: var(--brand-magenta-dark);
+}
+
+.cf-sum-box.total {
+  background: var(--brand-cyan-dark);
+  color: white;
+}
+
+.cf-sum-box span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cf-sum-box strong {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.cf-sistema-box {
+  background: #FFF;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.cf-sistema-box h4 {
+  font-size: 0.8rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 8px;
+}
+
+.cf-diff-status {
+  font-size: 0.78rem;
+  padding: 6px;
+  background: #EDF2F7;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+/* --- CHECKLIST ITEM --- */
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #FAFCFF;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.checklist-item label {
+  min-width: 0;
+}
+
+.checklist-item span {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.checklist-item.completed {
+  background: #F0FFF4;
+  border-color: #C6F6D5;
+  opacity: 0.7;
+}
+
+.checklist-item.completed span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
 /* --- TOAST --- */
 .toast {
   position: fixed;
@@ -569,135 +785,13 @@ button:active {
   transform: translateY(0);
 }
 
-/* --- ABA 3: CALCULADORA DE SANGRIA --- */
-.sangria-dashboard {
-  padding: 25px;
+/* --- VALIDAÇÃO VISUAL DO CPF --- */
+input#cpf.valid {
+  border-color: var(--success) !important;
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2) !important;
 }
 
-.sangria-grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 25px;
-  margin: 20px 0;
-}
-
-.sangria-inputs {
-  background: #F8FAFC;
-  padding: 20px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.sangria-results {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.sangria-card-result {
-  background: #F1F7FB;
-  border: 1px solid #D2E3FC;
-  border-radius: 10px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.sangria-card-result h3 {
-  font-size: 1rem;
-  color: var(--brand-cyan-dark);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.sangria-val-main {
-  font-size: 2.4rem;
-  font-weight: 900;
-  color: var(--brand-magenta);
-  margin: 10px 0;
-}
-
-.sangria-sub {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  font-weight: 700;
-  margin-top: 6px;
-}
-
-.copy-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: #FFFFFF;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  margin-top: 6px;
-}
-
-.copy-box span {
-  font-weight: 700;
-  color: var(--text-main);
-  font-size: 0.95rem;
-  word-break: break-all;
-}
-
-.caderno-box {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-weight: bold;
-  color: var(--brand-cyan-dark);
-}
-
-.sangria-footer-info {
-  display: flex;
-  justify-content: space-around;
-  background: #EDF2F7;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-}
-
-/* --- ABA 4: CHECKLIST DO OPERADOR --- */
-.checklist-ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.checklist-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  background: #F8FAFC;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  transition: all 0.2s;
-}
-
-.checklist-item:hover {
-  background: #F1F7FB;
-}
-
-.checklist-item.completed span {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-.checklist-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  accent-color: var(--brand-magenta);
+input#cpf.invalid {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2) !important;
 }
