@@ -1,0 +1,180 @@
+/* --- SANGRIA --- */
+.sangria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.sangria-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sangria-card-result {
+  background: #F8FAFC;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.sangria-card-result h3 {
+  font-size: 0.95rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 5px;
+}
+
+.sangria-val-main {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--brand-magenta);
+}
+
+.sangria-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  margin-bottom: 4px;
+}
+
+.copy-box {
+  background: #FFF;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+.caderno-box {
+  font-family: monospace;
+  line-height: 1.5;
+}
+
+.sangria-footer-info {
+  display: flex;
+  justify-content: space-between;
+  background: #EDF2F7;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* --- CARRO FORTE --- */
+.carroforte-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.cf-col {
+  background: #F8FAFC;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-col h3 {
+  font-size: 0.9rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+.cf-table-container {
+  max-height: 310px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: #FFF;
+}
+
+.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.cf-table th, .cf-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cf-table th {
+  background: #EDF2F7;
+  color: var(--text-muted);
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+.cf-cards-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cf-sum-box {
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-sum-box.shoe {
+  background: #E6FFFA;
+  border: 1px solid #B2F5EA;
+  color: #234E52;
+}
+
+.cf-sum-box.cred {
+  background: #FBB6CE22;
+  border: 1px solid #FBB6CE;
+  color: var(--brand-magenta-dark);
+}
+
+.cf-sum-box.total {
+  background: var(--brand-cyan-dark);
+  color: white;
+}
+
+.cf-sum-box span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cf-sum-box strong {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.cf-sistema-box {
+  background: #FFF;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.cf-sistema-box h4 {
+  font-size: 0.8rem;
+  color: var(--brand-cyan-dark);
+  margin-bottom: 8px;
+}
+
+.cf-diff-status {
+  font-size: 0.78rem;
+  padding: 6px;
+  background: #EDF2F7;
+  border-radius: 4px;
+  margin-top: 6px;
+}

@@ -1,0 +1,229 @@
+.ponto-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.kpi-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-box span {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--brand-cyan-dark);
+  line-height: 1.1;
+}
+
+.kpi-box:last-child span {
+  color: var(--brand-magenta);
+}
+
+.kpi-box small {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.ponto-filtros {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ponto-filtros input[type="text"] {
+  flex: 2;
+  min-width: 180px;
+}
+
+.ponto-filtros select {
+  flex: 1.5;
+  min-width: 180px;
+}
+
+.lista-pendencias {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.estado-vazio-ponto {
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  background: #FAFCFF;
+}
+
+/* --- ACORDEÃO DO COLABORADOR --- */
+.acordeao-colaborador {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.acordeao-header {
+  background: var(--brand-cyan-dark);
+  color: #FFF;
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.acordeao-header:hover {
+  background: var(--brand-cyan);
+}
+
+.acordeao-header.tudo-concluido {
+  background: var(--success);
+}
+
+.acordeao-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.acordeao-seta {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  font-size: 0.8rem;
+}
+
+.acordeao-colaborador.aberto .acordeao-seta {
+  transform: rotate(90deg);
+}
+
+.acordeao-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge-count {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.acordeao-body {
+  display: none;
+  overflow-x: auto;
+}
+
+.acordeao-colaborador.aberto .acordeao-body {
+  display: block;
+}
+
+/* --- TABELA INTERNA --- */
+.tabela-ponto {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  text-align: left;
+}
+
+.tabela-ponto th {
+  background: #EDF2F7;
+  color: var(--brand-cyan-dark);
+  padding: 8px 10px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.tabela-ponto td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.tabela-ponto tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela-ponto tr.linha-resolvida {
+  background: #F0FFF4;
+}
+
+.tabela-ponto tr.linha-resolvida td:nth-child(2),
+.tabela-ponto tr.linha-resolvida td:nth-child(3),
+.tabela-ponto tr.linha-resolvida td:nth-child(4) {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Inputs dentro da tabela */
+.select-motivo {
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  border-radius: 5px;
+  border: 1px solid #CBD5E0;
+  background: #FFF;
+  min-width: 155px;
+}
+
+.input-obs {
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  border-radius: 5px;
+  border: 1px solid #CBD5E0;
+  background: #FFF;
+  min-width: 170px;
+}
+
+/* Badges de Ocorrência */
+.badge-ocorrencia {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-impar {
+  background: #FEFCBF;
+  color: #975A16;
+  border: 1px solid #F6E05E;
+}
+
+.badge-falta {
+  background: #FED7D7;
+  color: #9B2C2C;
+  border: 1px solid #FEB2B2;
+}
+
+.badge-domingo {
+  background: #EBF8FF;
+  color: #2B6CB0;
+  border: 1px solid #BEE3F8;
+}
+
+.badge-feriado {
+  background: #FAF5FF;
+  color: #6B46C1;
+  border: 1px solid #D6BCFA;
+}

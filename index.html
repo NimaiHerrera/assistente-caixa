@@ -4,14 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Assistente de Caixa - Shoebiz</title>
-  <link rel="icon" type="image/png" href="estrela.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/estrela.png">
+  
+  <!-- Biblioteca para exportar Excel na aba Kairos -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Estilos Modulares -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/caixa.css">
+  <link rel="stylesheet" href="css/financeiro.css">
+  <link rel="stylesheet" href="css/ponto.css">
 </head>
 <body>
-  <div class="watermark"></div>
 
   <div class="app-container">
-    <!-- Cabeçalho & Navegação por Abas -->
+    <!-- Cabeçalho & Navegação Principal -->
     <header class="header">
       <div class="header-top">
         <div class="brand-area">
@@ -25,355 +32,423 @@
       </div>
 
       <nav class="tabs-nav">
-        <button type="button" class="tab-btn active" data-tab="tab-caixa">🛒 Operação de Caixa</button>
-        <button type="button" class="tab-btn" data-tab="tab-metas">📈 Calculadora de Metas</button>
-        <button type="button" class="tab-btn" data-tab="tab-sangria">💰 Calculadora de Sangria</button>
-        <button type="button" class="tab-btn" data-tab="tab-carroforte">🏦 Carro Forte</button>
-        <button type="button" class="tab-btn" data-tab="tab-checklist">✅ Checklist do Turno</button>
+        <button type="button" class="tab-btn active" data-tab="tab-caixa">🛒 Caixa & Metas</button>
+        <button type="button" class="tab-btn" data-tab="tab-financeiro">💰 Financeiro</button>
+        <button type="button" class="tab-btn" data-tab="tab-ponto">🕒 Ponto (Kairos)</button>
+        <button type="button" class="tab-btn" data-tab="tab-checklist">✅ Checklist</button>
       </nav>
     </header>
 
     <main class="main-content">
-      <!-- ABA 1: OPERAÇÃO DE CAIXA -->
+      <!-- ========================================== -->
+      <!-- ABA 1: CAIXA & METAS                       -->
+      <!-- ========================================== -->
       <div id="tab-caixa" class="tab-content active">
-        <div class="pos-grid">
-          
-          <!-- Coluna 1: Dados do Cliente -->
-          <section class="card col-cliente">
+        <div class="sub-tabs-nav">
+          <button type="button" class="sub-tab-btn active" data-subtab="sub-operacao">🛒 Operação de Caixa</button>
+          <button type="button" class="sub-tab-btn" data-subtab="sub-metas">📈 Calculadora de Metas</button>
+        </div>
+
+        <!-- Sub-aba: Operação de Caixa -->
+        <div id="sub-operacao" class="sub-tab-content active">
+          <div class="pos-grid">
+            <!-- Coluna 1: Dados do Cliente -->
+            <section class="card col-cliente">
+              <div class="card-header-flex">
+                <h2>1. Dados do Cliente</h2>
+                <button type="button" class="btn-clear" id="btnClearData" title="Limpar campos para o próximo atendimento">
+                  ✨ Próximo Cliente
+                </button>
+              </div>
+              
+              <div class="form-group">
+                <label for="cpf">CPF</label>
+                <div class="input-with-btn">
+                  <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
+                  <button type="button" class="btn-copy" id="btnCopyCpf">Copiar CPF</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <div class="input-with-btn">
+                  <input type="text" id="telefone" placeholder="(00) 00000-0000" maxlength="15" autocomplete="off">
+                  <button type="button" class="btn-copy" id="btnCopyNum" title="Copiar número sem DDD">Nº sem DDD</button>
+                  <button type="button" class="btn-copy btn-highlight" id="btnCopyPhoneFull">Copiar Completo</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="nome">Nome do Cliente</label>
+                <div class="input-with-btn">
+                  <input type="text" id="nome" placeholder="Nome completo" autocomplete="off">
+                  <button type="button" class="btn-copy" id="btnCopyNome">Copiar</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="nascimento">Data de Nascimento</label>
+                <div class="input-with-btn">
+                  <input type="text" id="nascimento" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off">
+                  <button type="button" class="btn-copy" id="btnCopyNascimento">Copiar</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Coluna 2: Cartão e Sacola -->
+            <section class="col-meio">
+              <div class="card">
+                <h2>2. Cartão & Observações</h2>
+                <div class="form-group no-margin">
+                  <label for="cartaoObs">Número do Cartão ou Obs.</label>
+                  <div class="input-with-btn">
+                    <input type="text" id="cartaoObs" placeholder="Digite com espaços..." autocomplete="off">
+                    <button type="button" class="btn-copy btn-magenta" id="btnCopyCartao">Copiar sem Espaço</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>🛍️ Controle de Sacola</h2>
+                <div class="form-group">
+                  <label for="sacola">Nº da Sacola (0 a 100)</label>
+                  <div class="input-with-btn">
+                    <input type="number" id="sacola" min="0" max="100" placeholder="Ex: 44">
+                    <button type="button" class="btn-copy btn-highlight" id="btnCopySacola">Copiar 6 Dígitos</button>
+                  </div>
+                </div>
+                <div class="form-group no-margin">
+                  <label for="qtdItens">Quantidade de Itens</label>
+                  <input type="number" id="qtdItens" min="1" placeholder="Ex: 2">
+                </div>
+              </div>
+            </section>
+
+            <!-- Coluna 3: Placar do Turno -->
+            <section class="card col-placar">
+              <h2>🏆 Placar do Turno</h2>
+              <p class="placar-sub">Controle individual de propostas</p>
+              
+              <div class="score-container">
+                <div class="score-box accept">
+                  <span class="score-title">ACEITAS</span>
+                  <span class="score-number" id="scoreAceitas">0</span>
+                  <div class="score-actions">
+                    <button type="button" id="btnAceitaPlus">+1</button>
+                    <button type="button" id="btnAceitaMinus">-1</button>
+                  </div>
+                </div>
+
+                <div class="score-box reject">
+                  <span class="score-title">RECUSADAS</span>
+                  <span class="score-number" id="scoreRecusadas">0</span>
+                  <div class="score-actions">
+                    <button type="button" id="btnRecusadaPlus">+1</button>
+                    <button type="button" id="btnRecusadaMinus">-1</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn-reset-score" id="btnResetScore">🔄 Zerar Placar do Turno</button>
+            </section>
+          </div>
+        </div>
+
+        <!-- Sub-aba: Calculadora de Metas -->
+        <div id="sub-metas" class="sub-tab-content">
+          <div class="metas-dashboard card">
             <div class="card-header-flex">
-              <h2>1. Dados do Cliente</h2>
-              <button type="button" class="btn-clear" id="btnClearData" title="Limpar campos para o próximo atendimento">
-                ✨ Próximo Cliente
-              </button>
+              <div>
+                <h2>📊 Painel de Desempenho e Conversão de Cartões</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Preencha os dados do turno para calcular o engajamento sobre os clientes elegíveis.</p>
+              </div>
+              <button type="button" class="btn-clear" id="btnResetMetas">🧹 Limpar Metas</button>
             </div>
-            
-            <div class="form-group">
-              <label for="cpf">CPF</label>
-              <div class="input-with-btn">
-                <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" autocomplete="off">
-                <button type="button" class="btn-copy" id="btnCopyCpf">Copiar CPF</button>
+
+            <div class="metas-inputs-grid">
+              <div class="input-card">
+                <label for="totalAtendidos">👥 Total Atendidos</label>
+                <input type="number" id="totalAtendidos" min="0" placeholder="0">
+                <span class="input-help">Todos os clientes do caixa</span>
+              </div>
+              <div class="input-card">
+                <label for="jaTemCartao">💳 Já Possuem Cartão</label>
+                <input type="number" id="jaTemCartao" min="0" placeholder="0">
+                <span class="input-help">Clientes que já têm o cartão Shoebiz</span>
+              </div>
+              <div class="input-card">
+                <label for="fizeramProposta">📝 Fizeram Proposta</label>
+                <input type="number" id="fizeramProposta" min="0" placeholder="0">
+                <span class="input-help">Novas propostas realizadas hoje</span>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="telefone">Telefone</label>
-              <div class="input-with-btn">
-                <input type="text" id="telefone" placeholder="(00) 00000-0000" maxlength="15" autocomplete="off">
-                <button type="button" class="btn-copy" id="btnCopyNum" title="Copiar número sem DDD">Nº sem DDD</button>
-                <button type="button" class="btn-copy btn-highlight" id="btnCopyPhoneFull">Copiar Completo</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="nome">Nome do Cliente</label>
-              <div class="input-with-btn">
-                <input type="text" id="nome" placeholder="Nome completo" autocomplete="off">
-                <button type="button" class="btn-copy" id="btnCopyNome">Copiar</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="nascimento">Data de Nascimento</label>
-              <div class="input-with-btn">
-                <input type="text" id="nascimento" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off">
-                <button type="button" class="btn-copy" id="btnCopyNascimento">Copiar</button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Coluna 2: Cartão e Sacola -->
-          <section class="col-meio">
-            <!-- Cartão -->
-            <div class="card">
-              <h2>2. Cartão & Observações</h2>
-              <div class="form-group no-margin">
-                <label for="cartaoObs">Número do Cartão ou Obs.</label>
-                <div class="input-with-btn">
-                  <input type="text" id="cartaoObs" placeholder="Digite com espaços..." autocomplete="off">
-                  <button type="button" class="btn-copy btn-magenta" id="btnCopyCartao">Copiar sem Espaço</button>
+            <div class="metas-results">
+              <div class="result-stats">
+                <div class="stat-item">
+                  <span class="stat-label">Clientes Elegíveis</span>
+                  <span class="stat-value" id="valElegiveis">0</span>
+                  <span class="stat-sub">(Atendidos - Já têm cartão)</span>
                 </div>
-              </div>
-            </div>
-
-            <!-- Sacola -->
-            <div class="card">
-              <h2>🛍️ Controle de Sacola</h2>
-              <div class="form-group">
-                <label for="sacola">Nº da Sacola (0 a 100)</label>
-                <div class="input-with-btn">
-                  <input type="number" id="sacola" min="0" max="100" placeholder="Ex: 44">
-                  <button type="button" class="btn-copy btn-highlight" id="btnCopySacola">Copiar 6 Dígitos</button>
-                </div>
-              </div>
-              <div class="form-group no-margin">
-                <label for="qtdItens">Quantidade de Itens</label>
-                <input type="number" id="qtdItens" min="1" placeholder="Ex: 2">
-              </div>
-            </div>
-          </section>
-
-          <!-- Coluna 3: Placar do Turno -->
-          <section class="card col-placar">
-            <h2>🏆 Placar do Turno</h2>
-            <p class="placar-sub">Controle individual de propostas</p>
-            
-            <div class="score-container">
-              <div class="score-box accept">
-                <span class="score-title">ACEITAS</span>
-                <span class="score-number" id="scoreAceitas">0</span>
-                <div class="score-actions">
-                  <button type="button" id="btnAceitaPlus">+1</button>
-                  <button type="button" id="btnAceitaMinus">-1</button>
+                <div class="stat-item highlight-stat">
+                  <span class="stat-label">Taxa de Conversão</span>
+                  <span class="stat-value big-percent" id="conversionRate">0%</span>
+                  <span class="stat-sub" id="statusMessage">Aguardando dados...</span>
                 </div>
               </div>
 
-              <div class="score-box reject">
-                <span class="score-title">RECUSADAS</span>
-                <span class="score-number" id="scoreRecusadas">0</span>
-                <div class="score-actions">
-                  <button type="button" id="btnRecusadaPlus">+1</button>
-                  <button type="button" id="btnRecusadaMinus">-1</button>
+              <div class="progress-section">
+                <div class="progress-labels">
+                  <span>0%</span>
+                  <span class="meta-target">Meta: 60%</span>
+                  <span>100%</span>
                 </div>
-              </div>
-            </div>
-
-            <button type="button" class="btn-reset-score" id="btnResetScore">🔄 Zerar Placar do Turno</button>
-          </section>
-
-        </div>
-      </div>
-
-      <!-- ABA 2: CALCULADORA DE METAS & ENGAJAMENTO -->
-      <div id="tab-metas" class="tab-content">
-        <div class="metas-dashboard card">
-          <div class="card-header-flex">
-            <div>
-              <h2>📊 Painel de Desempenho e Conversão de Cartões</h2>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Preencha os dados do turno para calcular o engajamento sobre os clientes elegíveis.</p>
-            </div>
-            <button type="button" class="btn-clear" id="btnResetMetas" title="Zerar valores da calculadora de metas">
-              🧹 Limpar Metas
-            </button>
-          </div>
-
-          <div class="metas-inputs-grid">
-            <div class="input-card">
-              <label for="totalAtendidos">👥 Total Atendidos</label>
-              <input type="number" id="totalAtendidos" min="0" placeholder="0">
-              <span class="input-help">Todos os clientes do caixa</span>
-            </div>
-            
-            <div class="input-card">
-              <label for="jaTemCartao">💳 Já Possuem Cartão</label>
-              <input type="number" id="jaTemCartao" min="0" placeholder="0">
-              <span class="input-help">Clientes que já têm o cartão Shoebiz</span>
-            </div>
-
-            <div class="input-card">
-              <label for="fizeramProposta">📝 Fizeram Proposta</label>
-              <input type="number" id="fizeramProposta" min="0" placeholder="0">
-              <span class="input-help">Novas propostas realizadas hoje</span>
-            </div>
-          </div>
-
-          <!-- Display de Resultados da Calculadora -->
-          <div class="metas-results">
-            <div class="result-stats">
-              <div class="stat-item">
-                <span class="stat-label">Clientes Elegíveis</span>
-                <span class="stat-value" id="valElegiveis">0</span>
-                <span class="stat-sub">(Atendidos - Já têm cartão)</span>
-              </div>
-              <div class="stat-item highlight-stat">
-                <span class="stat-label">Taxa de Conversão</span>
-                <span class="stat-value big-percent" id="conversionRate">0%</span>
-                <span class="stat-sub" id="statusMessage">Aguardando dados...</span>
-              </div>
-            </div>
-
-            <div class="progress-section">
-              <div class="progress-labels">
-                <span>0%</span>
-                <span class="meta-target">Meta: 60%</span>
-                <span>100%</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="progressBar"></div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressBar"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ABA 3: CALCULADORA DE SANGRIA -->
-      <div id="tab-sangria" class="tab-content">
-        <div class="sangria-dashboard card">
-          <div class="card-header-flex">
-            <div>
-              <h2>💰 Calculadora de Sangria (Shoe + Cred)</h2>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Insira os valores acumulados para calcular o fechamento do envelope e caderno.</p>
+      <!-- ========================================== -->
+      <!-- ABA 2: FINANCEIRO (SANGRIA + CARRO FORTE)  -->
+      <!-- ========================================== -->
+      <div id="tab-financeiro" class="tab-content">
+        <div class="sub-tabs-nav">
+          <button type="button" class="sub-tab-btn active" data-subtab="sub-sangria">💰 Calculadora de Sangria</button>
+          <button type="button" class="sub-tab-btn" data-subtab="sub-carroforte">🏦 Carro Forte</button>
+        </div>
+
+        <!-- Sub-aba: Sangria -->
+        <div id="sub-sangria" class="sub-tab-content active">
+          <div class="sangria-dashboard card">
+            <div class="card-header-flex">
+              <div>
+                <h2>💰 Calculadora de Sangria (Shoe + Cred)</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Insira os valores do sistema e, se quiser, o valor exato em notas que irá no envelope.</p>
+              </div>
+              <button type="button" class="btn-clear" id="btnLimparSangria">🧹 Limpar / Recomeçar</button>
             </div>
-            <button type="button" class="btn-clear" id="btnLimparSangria" title="Zerar valores da sangria">
-              🧹 Limpar / Recomeçar
-            </button>
+
+            <div class="sangria-grid">
+              <div class="sangria-inputs">
+                <div class="form-group">
+                  <label for="sangriaShoe">Valor Shoe (Vendas Loja - R$)</label>
+                  <input type="text" id="sangriaShoe" placeholder="Ex: 92,00" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="sangriaCred">Valor Cred (Faturas - R$)</label>
+                  <input type="text" id="sangriaCred" placeholder="Ex: 55,00" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="sangriaDinheiroEnvelope">Valor em Notas no Envelope (Opcional - R$)</label>
+                  <input type="text" id="sangriaDinheiroEnvelope" placeholder="Deixe vazio p/ automático ou ex: 150" autocomplete="off">
+                </div>
+                <button type="button" class="btn-highlight" id="btnConfirmSangria" style="width: 100%; margin-top: 6px; padding: 12px; font-size: 1rem;">
+                  ✅ Confirmar e Calcular (Enter)
+                </button>
+              </div>
+
+              <div class="sangria-results">
+                <div class="sangria-card-result">
+                  <h3>Envelope de Sangria</h3>
+                  <div class="sangria-val-main">R$ <span id="sangriaValEnvelope">0</span></div>
+                  <p class="sangria-sub">Texto para escrever no Envelope:</p>
+                  <div class="copy-box"><span id="txtEnvelope">0 (shoe/cred)</span></div>
+                </div>
+
+                <div class="sangria-card-result">
+                  <h3>Registro no Caderno</h3>
+                  <p class="sangria-sub">Texto para escrever no Caderno:</p>
+                  <div class="copy-box caderno-box">
+                    <div id="txtCadernoLinha1">R$ 0 - Shoe - Operador - --:--</div>
+                    <div id="txtCadernoLinha2">R$ 0 - Cred - Operador - --:--</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sangria-footer-info">
+              <span>Soma Real Sistema: <strong>R$ <span id="sangriaSomaReal">0,00</span></strong></span>
+              <span>Envelope: <strong>R$ <span id="sangriaResumoEnvelope">0,00</span></strong></span>
+              <span id="sangriaLabelDiferenca">Troco no caixa: <strong>R$ <span id="sangriaTrocoSobrando">0,00</span></strong></span>
+            </div>
           </div>
+        </div>
 
-          <div class="sangria-grid">
-            <!-- Entradas de Dados -->
-            <div class="sangria-inputs">
-              <div class="form-group">
-                <label for="sangriaShoe">Valor Shoe (Vendas Loja - R$)</label>
-                <input type="text" id="sangriaShoe" placeholder="Ex: 98,20" autocomplete="off">
+        <!-- Sub-aba: Carro Forte -->
+        <div id="sub-carroforte" class="sub-tab-content">
+          <div class="card" style="padding: 20px;">
+            <div class="card-header-flex">
+              <div>
+                <h2>🏦 Fechamento de Carro Forte</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Acumule os totais diários de sangria do caderno/envelope para o recolhimento.</p>
               </div>
-
-              <div class="form-group">
-                <label for="sangriaCred">Valor Cred (Faturas - R$)</label>
-                <input type="text" id="sangriaCred" placeholder="Ex: 103,10" autocomplete="off">
-              </div>
-
-              <button type="button" class="btn-highlight" id="btnConfirmSangria" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 1rem;">
-                ✅ Confirmar e Calcular
-              </button>
+              <button type="button" class="btn-clear" id="btnLimparCarroForte">🧹 Limpar Período</button>
             </div>
 
-            <!-- Exibição de Resultados -->
-            <div class="sangria-results">
-              <div class="sangria-card-result">
-                <h3>Envelope de Sangria</h3>
-                <div class="sangria-val-main">
-                  R$ <span id="sangriaValEnvelope">0</span>
+            <div class="carroforte-grid">
+              <div class="cf-col">
+                <h3>1. Período & Lançamento</h3>
+                <div class="form-group">
+                  <label for="cfDataInicio">Data Inicial do Período</label>
+                  <input type="text" id="cfDataInicio" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
                 </div>
-                <p class="sangria-sub">Texto para escrever no Envelope:</p>
-                <div class="copy-box">
-                  <span id="txtEnvelope">0 (shoe/cred)</span>
+                <div class="form-group">
+                  <label for="cfDataFim">Data Final do Período</label>
+                  <input type="text" id="cfDataFim" placeholder="Ex: 26/10" maxlength="5" autocomplete="off">
+                </div>
+                <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 12px 0;">
+                <div class="form-group">
+                  <label for="cfDataDia">Data do Lançamento</label>
+                  <input type="text" id="cfDataDia" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="cfValShoe">Valor Shoe do Dia (R$)</label>
+                  <input type="text" id="cfValShoe" placeholder="Ex: 1540,00" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label for="cfValCred">Valor Cred do Dia (R$)</label>
+                  <input type="text" id="cfValCred" placeholder="Ex: 1280,00" autocomplete="off">
+                </div>
+                <button type="button" class="btn-highlight" id="btnAddDiaCF" style="width: 100%; padding: 10px; margin-top: 5px;">
+                  ➕ Adicionar Dia
+                </button>
+              </div>
+
+              <div class="cf-col">
+                <h3>2. Extrato dos Dias Acumulados</h3>
+                <div class="cf-table-container">
+                  <table class="cf-table">
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Shoebiz</th>
+                        <th>Credsystem</th>
+                        <th>Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cfTbodyList"></tbody>
+                  </table>
                 </div>
               </div>
 
-              <div class="sangria-card-result">
-                <h3>Registro no Caderno</h3>
-                <p class="sangria-sub">Texto para escrever no Caderno:</p>
-                <div class="copy-box caderno-box">
-                  <div id="txtCadernoLinha1">R$ 0 - Shoe - Operador - --:--</div>
-                  <div id="txtCadernoLinha2">R$ 0 - Cred - Operador - --:--</div>
+              <div class="cf-col">
+                <h3>3. Resumo & Comparação</h3>
+                <div class="cf-cards-summary">
+                  <div class="cf-sum-box shoe">
+                    <span>Total Shoebiz</span>
+                    <strong id="cfTotalShoeDisplay">R$ 0,00</strong>
+                  </div>
+                  <div class="cf-sum-box cred">
+                    <span>Total Credsystem</span>
+                    <strong id="cfTotalCredDisplay">R$ 0,00</strong>
+                  </div>
+                  <div class="cf-sum-box total">
+                    <span>VALOR TOTAL DO CARRO FORTE</span>
+                    <strong id="cfTotalGeralDisplay">R$ 0,00</strong>
+                  </div>
                 </div>
+
+                <div class="cf-sistema-box">
+                  <h4>Valores do Sistema (Conferência)</h4>
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <label for="cfSisShoe">Shoebiz (Sistema R$)</label>
+                    <input type="text" id="cfSisShoe" placeholder="0,00" autocomplete="off">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <label for="cfSisCred">Credsystem (Sistema R$)</label>
+                    <input type="text" id="cfSisCred" placeholder="0,00" autocomplete="off">
+                  </div>
+                  <div class="cf-diff-status" id="cfDiffStatus">
+                    Diferença / Status: <strong>Aguardando dados...</strong>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-magenta" id="btnCopiarRelatorioCF" style="width: 100%; padding: 10px; margin-top: 10px;">
+                  📋 Copiar Relatório
+                </button>
               </div>
             </div>
-          </div>
-
-          <div class="sangria-footer-info">
-            <span>Soma Real Digitada: <strong>R$ <span id="sangriaSomaReal">0,00</span></strong></span>
-            <span>Troco/Moedas no caixa: <strong>R$ <span id="sangriaTrocoSobrando">0,00</span></strong></span>
           </div>
         </div>
       </div>
 
-      <!-- ABA 4: FECHAMENTO DE CARRO FORTE -->
-      <div id="tab-carroforte" class="tab-content">
+<!-- ========================================== -->
+      <!-- ABA 3: PONTO (KAIROS)                      -->
+      <!-- ========================================== -->
+      <div id="tab-ponto" class="tab-content">
         <div class="card" style="padding: 20px;">
           <div class="card-header-flex">
             <div>
-              <h2>🏦 Fechamento de Carro Forte</h2>
-              <p style="font-size: 0.85rem; color: var(--text-muted);">Acumule os totais diários de sangria do caderno/envelope para o recolhimento.</p>
+              <h2>🕒 Analisador de Ponto - Kairos</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Importe o relatório <code>.xls</code> do Kairos, classifique os motivos e exporte o resumo.</p>
             </div>
-            <button type="button" class="btn-clear" id="btnLimparCarroForte">
-              🧹 Limpar Período
-            </button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <label for="input-kairos" class="btn-highlight" style="padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
+                📁 Importar Relatório (.xls)
+              </label>
+              <input type="file" id="input-kairos" accept=".xls,.html,.htm" hidden>
+
+              <button type="button" id="btn-exportar-excel" class="btn-magenta" style="padding: 8px 14px; font-size: 0.85rem;" disabled>
+                📥 Baixar Planilha (.xlsx)
+              </button>
+
+              <button type="button" id="btn-limpar-ponto" class="btn-clear" style="display: none;">
+                🗑️ Limpar Dados
+              </button>
+            </div>
           </div>
 
-          <div class="carroforte-grid">
-            <!-- Coluna 1: Lançamento Diário & Período -->
-            <div class="cf-col">
-              <h3>1. Período & Lançamento</h3>
-              <div class="form-group">
-                <label for="cfDataInicio">Data Inicial do Período</label>
-                <input type="text" id="cfDataInicio" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
-              </div>
-              <div class="form-group">
-                <label for="cfDataFim">Data Final do Período</label>
-                <input type="text" id="cfDataFim" placeholder="Ex: 26/10" maxlength="5" autocomplete="off">
-              </div>
-              
-              <hr style="border: none; border-top: 1px dashed var(--border-color); margin: 12px 0;">
-
-              <div class="form-group">
-                <label for="cfDataDia">Data do Lançamento</label>
-                <input type="text" id="cfDataDia" placeholder="Ex: 14/10" maxlength="5" autocomplete="off">
-              </div>
-              <div class="form-group">
-                <label for="cfValShoe">Valor Shoe do Dia (R$)</label>
-                <input type="text" id="cfValShoe" placeholder="Ex: 1540,00" autocomplete="off">
-              </div>
-              <div class="form-group">
-                <label for="cfValCred">Valor Cred do Dia (R$)</label>
-                <input type="text" id="cfValCred" placeholder="Ex: 1280,00" autocomplete="off">
-              </div>
-              <button type="button" class="btn-highlight" id="btnAddDiaCF" style="width: 100%; padding: 10px; margin-top: 5px;">
-                ➕ Adicionar Dia
-              </button>
+          <!-- KPIs do Ponto -->
+          <div id="resumo-ponto" class="ponto-kpis" style="display: none;">
+            <div class="kpi-box">
+              <span id="kpi-colaboradores">0</span>
+              <small>Colaboradores</small>
             </div>
-
-            <!-- Coluna 2: Extrato dos Dias Acumulados -->
-            <div class="cf-col">
-              <h3>2. Extrato dos Dias Acumulados</h3>
-              <div class="cf-table-container">
-                <table class="cf-table">
-                  <thead>
-                    <tr>
-                      <th>Data</th>
-                      <th>Shoebiz</th>
-                      <th>Credsystem</th>
-                      <th>Ação</th>
-                    </tr>
-                  </thead>
-                  <tbody id="cfTbodyList">
-                    <!-- Linhas inseridas via JS -->
-                  </tbody>
-                </table>
-              </div>
+            <div class="kpi-box">
+              <span id="kpi-total">0</span>
+              <small>Total de Ocorrências</small>
             </div>
+            <div class="kpi-box">
+              <span id="kpi-pendentes">0</span>
+              <small>Ainda Pendentes</small>
+            </div>
+          </div>
 
-            <!-- Coluna 3: Totais & Comparativo de Sistema -->
-            <div class="cf-col">
-              <h3>3. Resumo & Comparação</h3>
-              <div class="cf-cards-summary">
-                <div class="cf-sum-box shoe">
-                  <span>Total Shoebiz</span>
-                  <strong id="cfTotalShoeDisplay">R$ 0,00</strong>
-                </div>
-                <div class="cf-sum-box cred">
-                  <span>Total Credsystem</span>
-                  <strong id="cfTotalCredDisplay">R$ 0,00</strong>
-                </div>
-                <div class="cf-sum-box total">
-                  <span>VALOR TOTAL DO CARRO FORTE</span>
-                  <strong id="cfTotalGeralDisplay">R$ 0,00</strong>
-                </div>
-              </div>
+          <!-- Filtros e Controles dos Acordeões -->
+          <div id="filtros-ponto" class="ponto-filtros" style="display: none;">
+            <input type="text" id="busca-colaborador" placeholder="🔍 Buscar colaborador...">
+            <select id="filtro-ocorrencia">
+              <option value="TODAS">Todas as ocorrências</option>
+              <option value="Marcação Incompleta">Marcação Incompleta</option>
+              <option value="Dia Útil sem Ponto">Dia Útil sem Ponto</option>
+              <option value="Feriado Trabalhado">Feriado Trabalhado</option>
+              <option value="Sem Registro no Domingo">Sem Registro no Domingo</option>
+            </select>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; white-space: nowrap; cursor: pointer;">
+              <input type="checkbox" id="ocultar-resolvidos"> Ocultar feitos
+            </label>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="btn-expandir-todos" class="btn-copy" style="padding: 7px 10px;">📂 Abrir Todos</button>
+              <button type="button" id="btn-recolher-todos" class="btn-copy" style="padding: 7px 10px;">📁 Fechar Todos</button>
+            </div>
+          </div>
 
-              <div class="cf-sistema-box">
-                <h4>Valores do Sistema (Conferência)</h4>
-                <div class="form-group" style="margin-bottom: 8px;">
-                  <label for="cfSisShoe">Shoebiz (Sistema R$)</label>
-                  <input type="text" id="cfSisShoe" placeholder="0,00" autocomplete="off">
-                </div>
-                <div class="form-group" style="margin-bottom: 8px;">
-                  <label for="cfSisCred">Credsystem (Sistema R$)</label>
-                  <input type="text" id="cfSisCred" placeholder="0,00" autocomplete="off">
-                </div>
-                <div class="cf-diff-status" id="cfDiffStatus">
-                  Diferença / Status: <strong>Aguardando dados...</strong>
-                </div>
-              </div>
-
-              <button type="button" class="btn-magenta" id="btnCopiarRelatorioCF" style="width: 100%; padding: 10px; margin-top: 10px;">
-                📋 Copiar Relatório
-              </button>
+          <!-- Lista em Acordeões -->
+          <div id="lista-pendencias" class="lista-pendencias">
+            <div class="estado-vazio-ponto">
+              Nenhum relatório carregado. Clique em <strong>"Importar Relatório (.xls)"</strong> acima para começar.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ABA 5: CHECKLIST DO OPERADOR -->
+      <!-- ========================================== -->
+      <!-- ABA 4: CHECKLIST DO OPERADOR               -->
+      <!-- ========================================== -->
       <div id="tab-checklist" class="tab-content">
         <div class="card" style="padding: 25px;">
           <div class="metas-header">
@@ -397,13 +472,17 @@
           <ul id="listaTarefas" class="checklist-ul"></ul>
         </div>
       </div>
-
     </main>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast">Copiado com sucesso!</div>
 
-  <script src="script.js"></script>
+  <!-- Scripts Modulares -->
+  <script src="js/utils.js"></script>
+  <script src="js/caixa.js"></script>
+  <script src="js/financeiro.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/ponto.js"></script>
 </body>
 </html>
